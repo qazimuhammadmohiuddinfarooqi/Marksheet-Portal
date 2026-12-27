@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Student Marksheet & Result Management System - Custom Styles
+   ========================================================================== */
+
+:root {
+  --navy: #0f2942;
+  --navy-dark: #0a1b2d;
+  --gold: #b48a3e;
+  --gold-light: #e5cfa0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.font-serif-cert {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+/* Official A4 Paper Marksheet */
+.marksheet-sheet {
+  position: relative;
+  background-color: #ffffff;
+  box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12),
+    0 8px 14px -6px rgba(15, 23, 42, 0.06);
+  border: 1px solid #cbd5e1;
+  overflow: hidden;
+}
+
+.marksheet-outer-border {
+  border: 3.5px double var(--navy);
+  padding: 6px;
+  height: 100%;
+}
+
+.marksheet-inner-border {
+  border: 1.5px solid var(--gold);
+  padding: 22px 26px;
+  position: relative;
+  height: 100%;
+  background-color: #ffffff;
+}
+
+/* Corner Ornaments */
+.corner-accent {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--navy);
+  pointer-events: none;
+}
+
+.corner-tl {
+  top: 4px;
+  left: 4px;
+  border-top: 3px solid;
+  border-left: 3px solid;
+}
+
+.corner-tr {
+  top: 4px;
+  right: 4px;
+  border-top: 3px solid;
+  border-right: 3px solid;
+}
+
+.corner-bl {
+  bottom: 4px;
+  left: 4px;
+  border-bottom: 3px solid;
+  border-left: 3px solid;
+}
+
+.corner-br {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 3px solid;
+  border-right: 3px solid;
+}
+
+/* Diagonal Watermark */
+.watermark {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: rgba(15, 41, 66, 0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  text-transform: uppercase;
+}
+
+.cert-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+/* Toast Notification */
+#toast {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Print / PDF Styles: Print ONLY the formatted A4 Marksheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #view-dashboard {
+    display: none !important;
+  }
+
+  #view-marksheet {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #marksheet-layout-grid {
+    display: block !important;
+  }
+
+  #preview-column {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .marksheet-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .marksheet-inner-border {
+    padding: 16px 20px !important;
+  }
+
+  table,
+  tr,
+  td,
+  th,
+  .keep-together {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}

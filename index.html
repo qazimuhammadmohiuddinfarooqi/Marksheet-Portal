@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Marksheet &amp; Result Management System</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter (UI) & Merriweather (Official Certificate) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap"
+    rel="stylesheet" />
+  <!-- External Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="no-print bg-[#0f2942] text-white sticky top-0 z-30 shadow-md border-b border-[#b48a3e]/40">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0 cursor-pointer" id="nav-brand">
+        <div
+          class="w-10 h-10 rounded-lg bg-[#b48a3e]/20 border border-[#b48a3e] text-[#e5cfa0] flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight truncate">
+            Student Marksheet &amp; Result Portal
+          </h1>
+          <p class="text-[11px] text-slate-300 hidden sm:block">
+            Academic Transcript &amp; Class Result Management System
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation & Quick Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btn-nav-dashboard"
+          class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white/15 text-white border border-white/20 hover:bg-white/25 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-table-list"></i>
+          <span class="hidden md:inline">All Students</span>
+        </button>
+
+        <button type="button" id="btn-nav-marksheet"
+          class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-200 hover:bg-white/15 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-file-lines"></i>
+          <span class="hidden md:inline">Marksheet Preview</span>
+        </button>
+
+        <button type="button" id="btn-add-student"
+          class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-[#b48a3e] hover:bg-[#9c7632] text-white transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-user-plus"></i>
+          <span class="hidden sm:inline">Add Student</span>
+        </button>
+
+        <button type="button" id="btn-export-csv"
+          class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5 shadow-sm"
+          title="Export Class Result as CSV">
+          <i class="fa-solid fa-file-csv"></i>
+          <span class="hidden lg:inline">Export CSV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 lg:py-6">
+
+    <!-- ================================================================ -->
+    <!-- VIEW 1: CLASS SUMMARY / DIRECTORY DASHBOARD                      -->
+    <!-- ================================================================ -->
+    <section id="view-dashboard" class="space-y-5">
+
+      <!-- KPI Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Students</p>
+            <p id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-[#0f2942] mt-1">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Session 2025–2026</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#0f2942] flex items-center justify-center text-lg">
+            <i class="fa-solid fa-users"></i>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pass Rate</p>
+            <p id="kpi-pass-rate" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0%</p>
+            <p id="kpi-pass-count" class="text-[11px] text-slate-500 mt-0.5">0 Passed • 0 Supply</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Class Average</p>
+            <p id="kpi-avg" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0%</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Overall Aggregate</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div class="min-w-0 pr-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#b48a3e]">Class Topper</p>
+            <p id="kpi-topper-name" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1 truncate">—</p>
+            <p id="kpi-topper-score" class="text-xs font-semibold text-amber-700 mt-0.5">—</p>
+          </div>
+          <div
+            class="w-11 h-11 rounded-xl bg-amber-50 text-[#b48a3e] flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Bar: Search, Filter, Sort, Reset -->
+      <div
+        class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+          <!-- Search -->
+          <div class="relative flex-1 max-w-md">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input type="text" id="search-input" placeholder="Search by Student Name or Roll No..."
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0f2942]/30 focus:border-[#0f2942]" />
+          </div>
+
+          <!-- Filter -->
+          <select id="filter-select"
+            class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0f2942]/30">
+            <option value="all">Filter: All Students</option>
+            <option value="pass">Passed Only</option>
+            <option value="fail">Failed / Supply Only</option>
+            <option value="top">Grade A+ / A Only</option>
+          </select>
+
+          <!-- Sort -->
+          <select id="sort-select"
+            class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0f2942]/30">
+            <option value="roll-asc">Sort: Roll No (Asc)</option>
+            <option value="pct-desc">Sort: Percentage (High → Low)</option>
+            <option value="pct-asc">Sort: Percentage (Low → High)</option>
+            <option value="name-asc">Sort: Name (A → Z)</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-reset-data"
+          class="px-3 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition flex items-center justify-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-rotate-left"></i>
+          Reset 15 Sample Records
+        </button>
+      </div>
+
+      <!-- Class Summary Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="px-4 py-3 font-semibold">Roll No</th>
+                <th class="px-4 py-3 font-semibold">Student Name</th>
+                <th class="px-4 py-3 font-semibold hidden md:table-cell">Program</th>
+                <th class="px-4 py-3 font-semibold text-center">Marks</th>
+                <th class="px-4 py-3 font-semibold text-center">%</th>
+                <th class="px-4 py-3 font-semibold text-center">Grade</th>
+                <th class="px-4 py-3 font-semibold text-center">GPA</th>
+                <th class="px-4 py-3 font-semibold text-center">Status</th>
+                <th class="px-4 py-3 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="directory-tbody" class="divide-y divide-slate-200">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="directory-empty" class="hidden py-10 text-center text-sm text-slate-500">
+          No students match your current search or filter criteria.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 2: INDIVIDUAL MARKSHEET PREVIEW & LIVE EDITOR               -->
+    <!-- ================================================================ -->
+    <section id="view-marksheet" class="hidden space-y-4">
+
+      <!-- Sub-toolbar (Hidden on Print) -->
+      <div
+        class="no-print bg-white rounded-xl border border-slate-200 p-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <!-- Prev / Next Navigation -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-prev-student"
+            class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-chevron-left"></i>
+            Prev
+          </button>
+          <span id="student-counter" class="text-xs sm:text-sm font-semibold text-slate-600 px-2">
+            Student 1 of 15
+          </span>
+          <button type="button" id="btn-next-student"
+            class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+            Next
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-toggle-editor"
+            class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-[#0f2942] text-[#0f2942] bg-blue-50 hover:bg-blue-100 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span id="toggle-editor-label">Hide Editor</span>
+          </button>
+
+          <button type="button" id="btn-print-marksheet"
+            class="px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-[#0f2942] hover:bg-[#0a1b2d] text-white transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-print"></i>
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Layout: Editor + A4 Preview -->
+      <div id="marksheet-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT: Live Student Editor (Hidden on Print) -->
+        <aside id="editor-column"
+          class="no-print lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] overflow-y-auto custom-scroll">
+          <div class="p-5 space-y-5">
+
+            <!-- Institution Settings -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#0f2942] mb-2.5 flex items-center gap-2">
+                <i class="fa-solid fa-building-columns text-[#b48a3e]"></i>
+                Institution &amp; Exam Settings
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Institution Name</label>
+                  <input type="text" id="ed-institution"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Address / Subtitle</label>
+                  <input type="text" id="ed-address"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Exam Date</label>
+                  <input type="text" id="ed-exam-date"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Subject Pass Marks (%)</label>
+                  <input type="number" id="ed-pass-marks" min="1" max="100"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-slate-200" />
+
+            <!-- Student Details -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#0f2942] mb-2.5 flex items-center gap-2">
+                <i class="fa-solid fa-id-card text-[#b48a3e]"></i>
+                Student Details
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Full Name</label>
+                  <input type="text" id="ed-name"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Father's Name</label>
+                  <input type="text" id="ed-father"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Roll No.</label>
+                  <input type="text" id="ed-roll"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Registration No.</label>
+                  <input type="text" id="ed-reg"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Program / Class</label>
+                  <input type="text" id="ed-program"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Session</label>
+                  <input type="text" id="ed-session"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Date of Birth</label>
+                  <input type="text" id="ed-dob"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1">Attendance (%)</label>
+                  <input type="number" id="ed-attendance" min="0" max="100"
+                    class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f2942]/30 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-slate-200" />
+
+            <!-- Subjects & Marks Editor -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0f2942] flex items-center gap-2">
+                  <i class="fa-solid fa-book-open text-[#b48a3e]"></i>
+                  Subjects &amp; Marks
+                </h3>
+                <button type="button" id="btn-add-subject"
+                  class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-50 text-[#0f2942] hover:bg-blue-100 transition flex items-center gap-1">
+                  <i class="fa-solid fa-plus"></i> Add Subject
+                </button>
+              </div>
+              <div class="grid grid-cols-12 gap-1.5 px-1 mb-1 text-[10px] font-bold uppercase text-slate-500">
+                <div class="col-span-2">Code</div>
+                <div class="col-span-5">Subject</div>
+                <div class="col-span-2 text-center">Max</div>
+                <div class="col-span-2 text-center">Obt</div>
+                <div class="col-span-1"></div>
+              </div>
+              <div id="ed-subjects-list" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div
+              class="pt-2 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              All changes are automatically saved to LocalStorage.
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- RIGHT: Official Printable A4 Marksheet -->
+        <div id="preview-column" class="lg:col-span-7">
+          <div class="marksheet-sheet rounded-xl w-full max-w-[850px] mx-auto">
+            <div class="marksheet-outer-border">
+              <div class="marksheet-inner-border">
+                <!-- Decorative Corner Accents -->
+                <div class="corner-accent corner-tl"></div>
+                <div class="corner-accent corner-tr"></div>
+                <div class="corner-accent corner-bl"></div>
+                <div class="corner-accent corner-br"></div>
+
+                <!-- Diagonal Watermark -->
+                <div class="watermark">OFFICIAL TRANSCRIPT</div>
+
+                <div class="cert-content">
+
+                  <!-- Institutional Header -->
+                  <div class="flex items-center justify-between gap-4 border-b-2 border-[#0f2942] pb-4 mb-4">
+                    <!-- Crest SVG -->
+                    <div
+                      class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center rounded-full border-2 border-[#0f2942] bg-slate-50 p-1.5">
+                      <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 4L8 14v16c0 15 10.2 25.5 24 30 13.8-4.5 24-15 24-30V14L32 4z" fill="#0f2942"
+                          stroke="#b48a3e" stroke-width="2.5" />
+                        <path d="M32 14l14 6-14 6-14-6 14-6z" fill="#e5cfa0" />
+                        <path d="M22 24v7c0 3 4.5 5 10 5s10-2 10-5v-7" stroke="#e5cfa0" stroke-width="2.2" />
+                        <line x1="46" y1="20" x2="46" y2="33" stroke="#e5cfa0" stroke-width="2" />
+                        <circle cx="32" cy="44" r="3.5" fill="#b48a3e" />
+                      </svg>
+                    </div>
+
+                    <!-- Name & Title -->
+                    <div class="text-center flex-1 min-w-0">
+                      <h2 id="pv-institution"
+                        class="font-serif-cert text-base sm:text-xl font-black text-[#0f2942] uppercase tracking-wide leading-snug">
+                        Pakistan Institute of Technology &amp; Sciences
+                      </h2>
+                      <p id="pv-address" class="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+                        Office of the Controller of Examinations • Main Campus, Karachi
+                      </p>
+                      <div
+                        class="inline-block mt-2 px-4 py-1 bg-[#0f2942] text-[#e5cfa0] text-[10px] sm:text-xs font-bold uppercase tracking-widest border border-[#b48a3e]">
+                        Official Statement of Marks
+                      </div>
+                    </div>
+
+                    <!-- Serial & Date -->
+                    <div class="hidden sm:flex flex-col items-end text-right shrink-0 w-28">
+                      <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Serial No.</span>
+                      <span id="pv-serial" class="text-[11px] font-bold font-mono text-[#0f2942]">SR-2026-101</span>
+                      <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-2">Exam Date</span>
+                      <span id="pv-exam-date" class="text-[11px] font-semibold text-slate-800">June 2026</span>
+                    </div>
+                  </div>
+
+                  <!-- Student Metadata Grid -->
+                  <div class="bg-slate-50/90 border border-slate-300 rounded-md p-3.5 mb-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-xs">
+                      <div class="flex border-b border-dotted border-slate-300 pb-1">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Student Name:</span>
+                        <span id="pv-name" class="font-bold text-slate-900 uppercase truncate">—</span>
+                      </div>
+                      <div class="flex border-b border-dotted border-slate-300 pb-1">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Roll No.:</span>
+                        <span id="pv-roll" class="font-bold font-mono text-[#0f2942] truncate">—</span>
+                      </div>
+                      <div class="flex border-b border-dotted border-slate-300 pb-1">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Father's Name:</span>
+                        <span id="pv-father" class="font-semibold text-slate-800 uppercase truncate">—</span>
+                      </div>
+                      <div class="flex border-b border-dotted border-slate-300 pb-1">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Registration No.:</span>
+                        <span id="pv-reg" class="font-semibold font-mono text-slate-800 truncate">—</span>
+                      </div>
+                      <div class="flex border-b border-dotted border-slate-300 pb-1">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Program / Class:</span>
+                        <span id="pv-program" class="font-semibold text-slate-800 truncate">—</span>
+                      </div>
+                      <div class="flex border-b border-dotted border-slate-300 pb-1">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Session:</span>
+                        <span id="pv-session" class="font-semibold text-slate-800 truncate">—</span>
+                      </div>
+                      <div class="flex">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Date of Birth:</span>
+                        <span id="pv-dob" class="font-semibold text-slate-800 truncate">—</span>
+                      </div>
+                      <div class="flex">
+                        <span class="w-28 shrink-0 font-semibold text-slate-600">Attendance:</span>
+                        <span id="pv-attendance" class="font-semibold text-slate-800 truncate">—</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Subject-wise Marks Table -->
+                  <div class="overflow-x-auto mb-4">
+                    <table class="w-full border-collapse border border-slate-400 text-xs">
+                      <thead>
+                        <tr class="bg-[#0f2942] text-white">
+                          <th class="border border-[#0f2942] px-2 py-2 text-center w-16 font-semibold">Code</th>
+                          <th class="border border-[#0f2942] px-2.5 py-2 text-left font-semibold">Subject / Course Title
+                          </th>
+                          <th class="border border-[#0f2942] px-2 py-2 text-center w-14 font-semibold">Max</th>
+                          <th class="border border-[#0f2942] px-2 py-2 text-center w-14 font-semibold">Pass</th>
+                          <th class="border border-[#0f2942] px-2 py-2 text-center w-16 font-semibold">Obt.</th>
+                          <th class="border border-[#0f2942] px-2 py-2 text-center w-16 font-semibold">%</th>
+                          <th class="border border-[#0f2942] px-2 py-2 text-center w-14 font-semibold">Grade</th>
+                          <th class="border border-[#0f2942] px-2 py-2 text-center w-20 font-semibold">Remarks</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pv-marks-tbody">
+                        <!-- Rendered by JS -->
+                      </tbody>
+                      <tfoot>
+                        <tr class="bg-slate-100 font-bold text-slate-900">
+                          <td colspan="2"
+                            class="border border-slate-400 px-3 py-2 text-right uppercase text-[11px] tracking-wide">
+                            Grand Total
+                          </td>
+                          <td id="pv-tot-max" class="border border-slate-400 px-2 py-2 text-center font-mono">0</td>
+                          <td id="pv-tot-pass" class="border border-slate-400 px-2 py-2 text-center font-mono">0</td>
+                          <td id="pv-tot-obt"
+                            class="border border-slate-400 px-2 py-2 text-center font-mono text-[#0f2942]">0</td>
+                          <td id="pv-tot-pct" class="border border-slate-400 px-2 py-2 text-center font-mono">0.0%</td>
+                          <td id="pv-tot-grade" class="border border-slate-400 px-2 py-2 text-center">—</td>
+                          <td id="pv-tot-status" class="border border-slate-400 px-2 py-2 text-center">—</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+
+                  <!-- Summary Strip -->
+                  <div class="keep-together grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4">
+                    <div class="border border-slate-300 rounded p-2 text-center bg-slate-50">
+                      <div class="text-[9px] font-bold uppercase text-slate-500">Aggregate</div>
+                      <div id="pv-sum-pct" class="text-base font-extrabold text-slate-900 mt-0.5">0.00%</div>
+                    </div>
+                    <div class="border border-slate-300 rounded p-2 text-center bg-slate-50">
+                      <div class="text-[9px] font-bold uppercase text-slate-500">CGPA / 4.0</div>
+                      <div id="pv-sum-gpa" class="text-base font-extrabold text-[#0f2942] mt-0.5">0.00</div>
+                    </div>
+                    <div class="border border-slate-300 rounded p-2 text-center bg-slate-50">
+                      <div class="text-[9px] font-bold uppercase text-slate-500">Final Grade</div>
+                      <div id="pv-sum-grade" class="text-base font-extrabold text-slate-900 mt-0.5">—</div>
+                    </div>
+                    <div id="pv-sum-status-box"
+                      class="col-span-2 border border-emerald-300 rounded p-2 text-center bg-emerald-50 flex flex-col justify-center">
+                      <div class="text-[9px] font-bold uppercase text-emerald-700">Overall Result</div>
+                      <div id="pv-sum-status" class="text-sm sm:text-base font-black text-emerald-700 tracking-wide">
+                        PASS</div>
+                    </div>
+                  </div>
+
+                  <!-- Grading Scale Legend -->
+                  <div class="keep-together border border-slate-200 rounded p-2.5 mb-6 bg-white">
+                    <div class="text-[9px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Grading Scale (4.0 GPA System • Minimum Pass Marks: <span id="pv-pass-pct-label">40</span>% per
+                      subject)
+                    </div>
+                    <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 text-[9px] sm:text-[10px] text-center">
+                      <div class="bg-slate-50 border border-slate-200 rounded py-1"><strong
+                          class="text-slate-900">A+</strong> 85–100 (4.0)</div>
+                      <div class="bg-slate-50 border border-slate-200 rounded py-1"><strong
+                          class="text-slate-900">A</strong> 75–84 (3.7)</div>
+                      <div class="bg-slate-50 border border-slate-200 rounded py-1"><strong
+                          class="text-slate-900">B</strong> 65–74 (3.2)</div>
+                      <div class="bg-slate-50 border border-slate-200 rounded py-1"><strong
+                          class="text-slate-900">C</strong> 55–64 (2.7)</div>
+                      <div class="bg-slate-50 border border-slate-200 rounded py-1"><strong
+                          class="text-slate-900">D</strong> 45–54 (2.0)</div>
+                      <div class="bg-slate-50 border border-slate-200 rounded py-1"><strong
+                          class="text-slate-900">E</strong> 40–44 (1.5)</div>
+                      <div class="bg-rose-50 border border-rose-200 rounded py-1"><strong
+                          class="text-rose-700">F</strong> &lt;40 (0.0)</div>
+                    </div>
+                  </div>
+
+                  <!-- Signatures & Verification Barcode -->
+                  <div class="keep-together grid grid-cols-3 gap-6 sm:gap-8 pt-6 text-center items-end">
+                    <div>
+                      <div class="border-t border-slate-700 pt-1 text-[11px] font-bold text-slate-800">Class Teacher
+                      </div>
+                      <div class="text-[9px] text-slate-500">Prepared &amp; Verified</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <svg id="pv-barcode" width="180" height="28" viewBox="0 0 180 28" class="mb-1"></svg>
+                      <span id="pv-barcode-text"
+                        class="text-[9px] font-mono tracking-wider text-slate-600">VER-2026-CS-101</span>
+                    </div>
+                    <div>
+                      <div class="border-t border-slate-700 pt-1 text-[11px] font-bold text-slate-800">Controller of
+                        Exams</div>
+                      <div class="text-[9px] text-slate-500">Official Seal &amp; Sign</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="no-print fixed bottom-5 right-5 z-50 bg-[#0f2942] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow-lg border border-[#b48a3e]/50 opacity-0 pointer-events-none translate-y-2">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
